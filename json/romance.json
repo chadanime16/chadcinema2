@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tt0332280",
+    "title": "The Notebook",
+    "genres": ["Romance", "Drama"],
+    "industry": "Hollywood",
+    "type": "movie",
+    "image": "",
+    "year": "2004",
+    "description": "A poor yet passionate young man falls in love with a rich young woman, giving her a sense of freedom.",
+    "cast": ["Ryan Gosling", "Rachel McAdams"],
+    "director": "Nick Cassavetes",
+    "rating": "7.8",
+    "duration": "123 min",
+    "urls": {},
+    "download_links": {}
+  },
+  {
+    "id": "tt1093370",
+    "title": "Jab We Met",
+    "genres": ["Romance", "Comedy", "Drama"],
+    "industry": "Bollywood",
+    "type": "movie",
+    "image": "https://upload.wikimedia.org/wikipedia/en/1/1e/Jab_We_Met_Poster.jpg",
+    "year": "2007",
+    "description": "A depressed wealthy businessman finds his life changing after he meets a lively young woman on a train.",
+    "cast": ["Shahid Kapoor", "Kareena Kapoor"],
+    "director": "Imtiaz Ali",
+    "rating": "7.9",
+    "duration": "138 min",
+    "urls": {},
+    "download_links": {}
+  }
+] 

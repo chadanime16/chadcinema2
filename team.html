@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Meet the Team | ChadCinema</title>
+ <link rel="stylesheet" href="extra.css" />
+  <style>
+    .team-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .team-card {
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+    .team-card:hover {
+      transform: translateY(-5px);
+    }
+    .team-card img {
+       width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: cover;
+    }
+    .team-card h3 {
+      margin: 10px 0 5px;
+      color: #fff;
+    }
+    .team-card p {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a class="logo" href="/home.html">ChadCinema</a>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+    
+    </div>
+    <a class="search-icon" href="index.html">🔍</a>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+  </div>
+</div>
+
+<main class="container">
+  <section class="team-section">
+    <h1>Meet the Team</h1>
+    <p>We are the minds behind ChadCinema, working hard to deliver the best streaming experience.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://i.ibb.co/QvnCyjC1/hanako-pfp.jpg" alt="Team Member 1">
+        <h3>The Absolute Chad</h3>
+        <p>Founder & Full Stack Developer</p>
+        <p>Leads the architecture and core development of the ChadCinema platform.</p>
+      </div>
+     
+  </section>
+</main>
+   
+</main>
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="coming-soon.html">Blog</a></li>
+                    <li><a href="docs.html">Docs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="copyright-year"></span> ChadCinema. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+ <script>
+        const startYear = 2022; // Replace with your start year
+  const currentYear = new Date().getFullYear();
+  const yearText = startYear === currentYear ? currentYear : `${startYear}-${currentYear}`;
+  document.getElementById('copyright-year').textContent = yearText;
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChadCinema - Bollywood Movies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1 style="color: #b91c1c;"><a href="index.html" style="color: #b91c1c;">ChadCinema</a></h1>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="genre-page.html?type=movie" class="nav-link">Movies</a>
+                <a href="genre-page.html?type=series" class="nav-link">Series</a>
+                <a href="" class="nav-link">Blog</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="search-btn" id="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <input type="text" class="search-input" id="search-input" placeholder="Search movies, series, actors...">
+            <button class="search-close" id="search-close">&times;</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-section">
+            <h1 class="section-title">Bollywood Movies</h1>
+            <div class="movie-grid" id="movieGrid">
+                <div class="loading" id="loading">Loading...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="docs.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="coming-soon.html">Blog</a></li>
+                        <li><a href="docs.html">Docs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="copyright-year">2024</span> ChadCinema. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        // Movie grid functionality
+        const movieGrid = document.getElementById('movieGrid');
+        const loadingIndicator = document.getElementById('loading');
+        const searchBtn = document.getElementById('search-btn');
+        const searchOverlay = document.getElementById('search-overlay');
+        const searchClose = document.getElementById('search-close');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        let movies = [];
+
+        function createMovieCard(movie) {
+            const card = document.createElement('div');
+            card.className = 'content-card';
+            card.addEventListener('click', () => {
+                if (movie.type === 'movie' || !movie.type) {
+                    window.location.href = `streaming.html?id=${movie.id}`;
+                } else if (movie.type === 'series' || movie.type === 'cartoon' || movie.type === 'anime') {
+                    window.location.href = `series-streaming.html?id=${movie.id}`;
+                }
+            });
+
+            const progressBar = movie.progress ? `<div class="progress-bar" style="width: ${movie.progress}%"></div>` : "";
+
+            card.innerHTML = `
+                <img src="${movie.image || '/placeholder.svg?height=300&width=200'}" alt="${movie.title}" loading="lazy">
+                <div class="content-card-info">
+                    <div class="content-card-title">${movie.title}</div>
+                    <div class="content-card-meta">${movie.genres ? movie.genres.join(", ") : "Unknown"}</div>
+                </div>
+                ${progressBar}
+            `;
+
+            return card;
+        }
+
+        // Helper to get query params
+        function getQueryParams() {
+            const params = {};
+            window.location.search.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m, key, value) {
+                params[key] = decodeURIComponent(value);
+            });
+            return params;
+        }
+
+        // Update page and section titles
+        function updateTitles(type, genre, industry, type_or_genre) {
+            let pageTitle = 'ChadCinema';
+            let sectionTitle = '';
+            if (type_or_genre) {
+                pageTitle = sectionTitle = `All ${type_or_genre.charAt(0).toUpperCase() + type_or_genre.slice(1)}s`;
+            }
+            else if (type === 'series') {
+                if (industry) {
+                    pageTitle = sectionTitle = `${industry} Series`;
+                } else {
+                    pageTitle = sectionTitle = 'All Series';
+                }
+            } else if (type === 'cartoon') {
+                pageTitle = sectionTitle = 'All Cartoons';
+            } else if (type === 'anime') {
+                if (genre) {
+                    pageTitle = sectionTitle = `${genre} Anime`;
+                } else if (industry) {
+                    pageTitle = sectionTitle = `${industry} Anime`;
+                } else {
+                    pageTitle = sectionTitle = 'All Anime';
+                }
+            } else if (type === 'movie' || !type) {
+                if (genre) {
+                    pageTitle = sectionTitle = `${genre} Movies`;
+                } else if (industry) {
+                    pageTitle = sectionTitle = `${industry} Movies`;
+                } else {
+                    pageTitle = sectionTitle = 'All Movies';
+                }
+            }
+            document.title = pageTitle;
+            document.querySelector('.section-title').textContent = sectionTitle;
+        }
+
+        // Filtering logic
+        function filterContent(data, type, genre, industry, type_or_genre) {
+            return data.filter(item => {
+                if (type_or_genre) {
+                    const typeMatch = item.type === type_or_genre;
+                    const genreMatch = item.genres && item.genres.map(g => g.toLowerCase()).includes(type_or_genre.toLowerCase());
+                    if (!typeMatch && !genreMatch) return false;
+                } else {
+                    // Type filter
+                    if (type) {
+                        if (type === 'movie' && item.type && item.type !== 'movie') return false;
+                        if (type === 'series' && item.type !== 'series') return false;
+                        if (type === 'cartoon' && item.type !== 'cartoon') return false;
+                        if (type === 'anime' && item.type !== 'anime') return false;
+                    }
+                    // Genre filter
+                    if (genre && item.genres && !item.genres.map(g => g.toLowerCase()).includes(genre.toLowerCase())) return false;
+                }
+                // Industry filter
+                if (industry && item.industry && item.industry.toLowerCase() !== industry.toLowerCase()) return false;
+                return true;
+            });
+        }
+
+        // List of genre-wise movie data files
+        const movieDataFiles = [
+            'json/bollywood.json',
+            'json/hollywood.json',
+            'json/gujarati.json',
+            'json/south.json',
+            'json/korean.json',
+            'json/animated.json',
+            'json/horror.json',
+            'json/romance.json',
+            'cartoon-data.json',
+            'anime.json'
+        ];
+
+        async function loadMovies() {
+            loadingIndicator.style.display = 'block';
+            try {
+                const params = getQueryParams();
+                const type = params.type;
+                const genre = params.genre;
+                const industry = params.industry;
+                const type_or_genre = params.type_or_genre;
+                // Fetch all genre files in parallel
+                const allData = await Promise.all(
+                    movieDataFiles.map(file => fetch(file).then(r => r.ok ? r.json() : []))
+                );
+                // Combine all arrays (support both {movies: [...]} and [...] formats)
+                movies = allData.flatMap(data => Array.isArray(data) ? data : (data.movies || []));
+                // Filter
+                const filtered = filterContent(movies, type, genre, industry, type_or_genre);
+                // Update titles
+                updateTitles(type, genre, industry, type_or_genre);
+                if (filtered.length === 0) {
+                    loadingIndicator.textContent = 'No content found.';
+                    return;
+                }
+                loadingIndicator.remove();
+                filtered.forEach(movie => {
+                    const card = createMovieCard(movie);
+                    movieGrid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading movies:', error);
+                loadingIndicator.textContent = 'Error loading movies. Please try again.';
+            }
+        }
+
+        function handleSearch(query) {
+            if (query.length < 2) {
+                searchResults.innerHTML = '';
+                return;
+            }
+
+            const results = movies
+                .filter(movie => {
+                    const title = movie.title.toLowerCase();
+                    const genres = movie.genres ? movie.genres.join(' ').toLowerCase() : '';
+                    return title.includes(query.toLowerCase()) || genres.includes(query.toLowerCase());
+                })
+                .slice(0, 20);
+
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            searchResults.innerHTML = '';
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">No movies found matching your search.</div>';
+                return;
+            }
+
+            results.forEach(movie => {
+                const card = createMovieCard(movie);
+                searchResults.appendChild(card);
+            });
+        }
+
+        function playMovie(id, title) {
+            // Navigate to streaming page with IMDB ID
+            window.location.href = `streaming.html?id=${id}`;
+        }
+
+        // Search overlay functionality
+        function toggleSearch() {
+            searchOverlay.classList.toggle('show');
+            if (searchOverlay.classList.contains('show')) {
+                searchInput.focus();
+            }
+        }
+
+        function closeSearch() {
+            searchOverlay.classList.remove('show');
+        }
+
+        // Event listeners
+        searchBtn.addEventListener('click', toggleSearch);
+        searchClose.addEventListener('click', toggleSearch);
+        searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+        // Close search on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSearch();
+            }
+        });
+
+        // Initial load
+        loadMovies();
+
+        // Set copyright year
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    </script>
+
+    <style>
+        /* Search Overlay Styles */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 100px;
+        }
+
+        .search-overlay.show {
+            display: flex;
+        }
+
+        .search-overlay .search-container {
+            width: 90%;
+            max-width: 600px;
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-overlay .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            outline: none;
+        }
+
+        .search-overlay .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-close {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .search-close:hover {
+            color: var(--text-primary);
+        }
+
+        .search-results {
+            width: 100%;
+            max-width: 1200px;
+            max-height: 60vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .movie-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 2rem 0;
+            justify-content: flex-start;
+        }
+
+        .content-card {
+            flex: 0 0 300px;
+            background: var(--surface-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .content-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            height: auto;
+            object-fit: cover;
+            max-width: 100%;
+        }
+
+        .content-card-info {
+            padding: 1rem;
+        }
+
+        .content-card-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .content-card-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .movie-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .content-card:hover .movie-overlay {
+            opacity: 1;
+        }
+
+        .content-card:hover .movie-poster img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: #b91c1c;
+        }
+
+        .loading {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .footer {
+            background: var(--surface-color);
+            margin-top: 4rem;
+            padding: 2rem 0 1rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .search-overlay .search-container {
+                width: 95%;
+                margin: 0 1rem 2rem;
+            }
+
+            .search-overlay .search-input {
+                font-size: 1rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .search-results {
+                width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .movie-poster img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                object-fit: cover;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .movie-grid,
+            .search-results {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            .content-card {
+                flex: unset !important;
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .content-card img {
+                width: 100%;
+                aspect-ratio: 16/9;
+                height: auto;
+                object-fit: cover;
+                max-width: 100%;
+            }
+            .content-card-info {
+                padding: 0.75rem;
+                font-size: 0.95rem;
+                word-break: break-word;
+            }
+            .content-card-title {
+                font-size: 0.95rem;
+            }
+            .content-card-meta {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    
+</body>
+</html>

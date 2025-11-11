@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChadCinema - Stream Movies & Series</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>ChadCinema</h1>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="genre-page.html?type_or_genre=cartoon" class="nav-link">Cartoons</a>
+                <a href="genre-page.html?type=series" class="nav-link">Series</a>
+                <a href="genre-page.html?type=anime" class="nav-link">Anime</a>
+                <a href="coming-soon.html" class="nav-link">Blog</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="search-btn" id="search-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="user-btn">
+                        <div class="user-avatar"><img id="user-menu-icon" src="" alt="Profile" style="display:none;width:32px;height:32px;border-radius:50%"></div>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div id="auth-section">
+                            <button class="dropdown-item" id="login-btn">Login</button>
+                            <button class="dropdown-item" id="signup-btn">Sign Up</button>
+                        </div>
+                        <div id="user-section" style="display: none;">
+                            <div class="user-info">
+                                <span id="username-display"></span>
+                            </div>
+                            <button class="dropdown-item" id="watchlist-btn">My Watchlist</button>
+                            
+                            <button class="dropdown-item" id="logout-btn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="anya-welcome" id="anya-welcome">
+    <div class="anya-container">
+        <button class="anya-close" id="anya-close">&times;</button>
+        <div class="anya-character">
+            <img src="https://i.ibb.co/tp6pJt0S/anaya1.jpg" alt="Anya" class="anya-image">
+            <div class="speech-bubble">
+                <div class="speech-text">Create account or login to unlock more features! Click on "About" to know features!</div>
+                <div class="speech-arrow"></div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <input type="text" class="search-input" id="search-input" placeholder="Search movies, series, actors...">
+            <button class="search-close" id="search-close">&times;</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+       <section class="hero" id="hero">
+    <div class="hero-carousel-container">
+        <div class="hero-carousel" id="hero-carousel">
+            <!-- Carousel items will be dynamically generated -->
+        </div>
+        
+        <!-- Navigation arrows -->
+        <button class="hero-nav-btn hero-prev" id="hero-prev">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </button>
+        <button class="hero-nav-btn hero-next" id="hero-next">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </button>
+        
+        <!-- Carousel indicators -->
+        <div class="hero-indicators" id="hero-indicators">
+            <!-- Indicators will be dynamically generated -->
+        </div>
+    </div>
+</section>
+
+        <!-- Continue Watching -->
+        <section class="content-section" id="continue-watching" style="display: none;">
+            <h2 class="section-title">Continue Watching</h2>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="continue-watching-row"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+    <section class="content-section">
+            <h2 class="section-title">This Week's Recommendations</h2>
+            <div class="weekly-nav">
+                <button class="day-btn active" data-day="monday">Monday</button>
+                <button class="day-btn" data-day="tuesday">Tuesday</button>
+                <button class="day-btn" data-day="wednesday">Wednesday</button>
+                <button class="day-btn" data-day="thursday">Thursday</button>
+                <button class="day-btn" data-day="friday">Friday</button>
+                <button class="day-btn" data-day="saturday">Saturday</button>
+                <button class="day-btn" data-day="sunday">Sunday</button>
+                <button class="day-btn" data-day="series">Series</button>
+            </div>
+            <div class="content-row" id="weekly-recommendations"></div>
+        </section>
+        <!-- Trending Now -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Trending Now</h2>
+                <a href="genre-page.html?type=movie&filter=trending" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="trending-content"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Bollywood Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Bollywood Movies</h2>
+                <a href="genre-page.html?type=movie&industry=Bollywood" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="bollywood-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- South Indian Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">South Indian Movies</h2>
+                <a href="genre-page.html?type=movie&industry=South%20Indian" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="south-indian-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Popular Series -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Popular Series</h2>
+                <a href="genre-page.html?type=series" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="popular-series"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+<section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Korean Drama</h2>
+                <a href="genre-page.html?type=series&industry=Korean" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="k-drama"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Popular Cartoons -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Popular Cartoons</h2>
+                <a href="genre-page.html?type_or_genre=cartoon" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="cartoons"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Popular Anime -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Popular Anime</h2>
+                <a href="genre-page.html?type=anime" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="popular-anime"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Hollywood Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Hollywood Movies</h2>
+                <a href="genre-page.html?type=movie&industry=Hollywood" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="hollywood-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+       
+
+        <!-- Action Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Action Movies</h2>
+                <a href="genre-page.html?type=movie&genre=Action" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="action-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Comedy Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Comedy Movies</h2>
+                <a href="genre-page.html?type=movie&genre=Comedy" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="comedy-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Romance Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Romance Movies</h2>
+                <a href="genre-page.html?type=movie&genre=Romance" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="romance-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Horror Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Horror Movies</h2>
+                <a href="genre-page.html?type=movie&genre=Horror" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="horror-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        
+        <!-- Hollywood Romance Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Hollywood Romance</h2>
+                <a href="genre-page.html?type=movie&industry=Hollywood&genre=Romance" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="hollywood-romance-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+
+         <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Gujarati Movies</h2>
+                <a href="genre-page.html?type=movie&industry=Gujarati" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="Gujarati-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Bollywood Romance Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Bollywood Romance</h2>
+                <a href="genre-page.html?type=movie&industry=Bollywood&genre=Romance" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="bollywood-romance-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Bollywood Thriller Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Bollywood Thriller</h2>
+                <a href="genre-page.html?type=movie&industry=Bollywood&genre=Thriller" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="bollywood-thriller-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+  <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Hollywood Horror</h2>
+                <a href="genre-page.html?type=movie&industry=Hollywood&genre=Horror" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="hollywood-horror-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Bollywood Horror Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Bollywood Horror</h2>
+                <a href="genre-page.html?type=movie&industry=Bollywood&genre=Horror" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="bollywood-horror-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+
+
+          <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Animation Movies</h2>
+                <a href="genre-page.html?type=movie&industry=Animation" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="animation-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+
+
+
+        <!-- Korean Romance Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Korean Movies</h2>
+                <a href="genre-page.html?type=movie&industry=Korean" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="korean"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Thriller Series -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Thriller Series</h2>
+                <a href="genre-page.html?type=series&genre=Thriller" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="thriller-series"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Romance Series -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Romance Series</h2>
+                <a href="genre-page.html?type=series&genre=Romance" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="romance-series"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Mystery Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Mystery Movies</h2>
+                <a href="genre-page.html?type=movie&genre=Mystery" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="mystery-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- All Movies -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">All Movies</h2>
+                <a href="genre-page.html?type=movie" class="view-more">View More ›</a>
+            </div>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="all-movies"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+
+        <!-- Recommendations -->
+        <section class="content-section" id="recommendations-section" style="display: none;">
+            <h2 class="section-title">Recommended for You</h2>
+            <div class="movie-row-container">
+                <button class="scroll-button scroll-left" data-direction="left">‹</button>
+                <div class="content-row" id="recommendations"></div>
+                <button class="scroll-button scroll-right" data-direction="right">›</button>
+            </div>
+        </section>
+    </main>
+  <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="docs.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="coming-soon.html">Blog</a></li>
+                        <li><a href="docs.html">Docs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="copyright-year">2024</span> ChadCinema. All rights reserved.</p>
+            </div>
+        </div>
+    </footer> 
+    <script>
+        const startYear = 2022; // Replace with your start year
+  const currentYear = new Date().getFullYear();
+  const yearText = startYear === currentYear ? currentYear : `${startYear}-${currentYear}`;
+  document.getElementById('copyright-year').textContent = yearText;
+    </script>
+    <!-- Modals -->
+    <!-- Login Modal -->
+<div class="modal" id="login-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Login</h2>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-pin">PIN:</label>
+                    <input type="password" id="login-pin" maxlength="4" placeholder="Enter your 4-digit PIN" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <!-- Signup Modal -->
+<div class="modal" id="signup-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Sign Up</h2>
+            <button class="modal-close" id="signup-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-email">Email:</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-username">Username:</label>
+                    <input type="text" id="signup-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-pin">Create a 4-digit PIN:</label>
+                    <input type="password" id="signup-pin" maxlength="4" placeholder="Create a 4-digit PIN" required>
+                </div>
+                <div class="form-group">
+                    <label>Choose a Profile Picture:</label>
+                    <div id="profile-image-catalogue" class="profile-image-catalogue"></div>
+                    <input type="hidden" id="signup-profile-image" name="profile_image" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+            
+        </div>
+    </div>
+</div>
+
+    <!-- Video Player Modal -->
+    <div class="modal video-modal" id="video-modal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h2 id="video-title">Movie Title</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <iframe id="video-player" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-details">
+                        <p id="video-description">Movie description...</p>
+                        <div class="video-meta">
+                            <span id="video-year">2024</span>
+                            <span id="video-genre">Action</span>
+                            <span id="video-rating">PG-13</span>
+                        </div>
+                    </div>
+                    <div class="video-actions">
+                        <button class="btn btn-secondary" id="add-to-watchlist">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add to Watchlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+ 
+</script>
+</body>
+</html>

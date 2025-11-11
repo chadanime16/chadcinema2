@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tt6751668",
+    "title": "Parasite",
+    "genres": ["Drama", "Thriller"],
+    "industry": "Korean",
+    "type": "movie",
+    "image": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png",
+    "year": "2019",
+    "description": "A poor family schemes to become employed by a wealthy family by infiltrating their household.",
+    "cast": ["Song Kang-ho", "Lee Sun-kyun", "Cho Yeo-jeong"],
+    "director": "Bong Joon-ho",
+    "rating": "8.5",
+    "duration": "132 min",
+    "urls": {},
+    "download_links": {}
+  },
+  {
+    "id": "tt5700672",
+    "title": "Train to Busan",
+    "genres": ["Action", "Horror", "Thriller"],
+    "industry": "Korean",
+    "type": "movie",
+    "image": "https://upload.wikimedia.org/wikipedia/en/9/95/Train_to_Busan_poster.jpg",
+    "year": "2016",
+    "description": "Passengers struggle to survive on a train during a zombie outbreak in South Korea.",
+    "cast": ["Gong Yoo", "Jung Yu-mi", "Ma Dong-seok"],
+    "director": "Yeon Sang-ho",
+    "rating": "7.6",
+    "duration": "118 min",
+    "urls": {},
+    "download_links": {}
+  }
+] 

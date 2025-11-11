@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation | ChadCinema</title>
+  <link rel="stylesheet" href="extra.css" />
+  <style>
+    .docs-section {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 1rem;
+  color: #f5f5f5;
+  line-height: 1.8;
+  background-color: #111;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #000;
+}
+.docs-section h1, .docs-section h2 {
+  color: #fff;
+}
+.docs-section ul {
+  padding-left: 1.5rem;
+}
+.docs-section code {
+  background: #222;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo">ChadCinema</a>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        
+      </div>
+      <a href="index.html" class="search-icon">🔍</a>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="docs-section">
+      <h1>Scraping Policy & Documentation Access</h1>
+      <p>
+        If you want access to scraping data, please contact us via email at
+        <strong>chadcinema@bugfoo.com</strong>. Upon approval, you will be provided with a dedicated domain and proper documentation for scraping.
+      </p>
+      <p>
+        <strong>Note:</strong> Do not scrape <code>chadcinema.22web.org</code> directly. This is strictly prohibited and may result in a permanent ban.
+      </p>
+      <p>
+        To report dead links or request new content, use the same email: <strong>chadcinema@bugfoo.com</strong>.
+      </p>
+
+      <h2>Support Us</h2>
+      <p>If you would like to support this project, you can donate to the following crypto addresses:</p>
+      <ul>
+        <li><strong>Bitcoin (BTC):</strong> bc1qktz2m8l67uspqqn72epq54y8ysc0c77fv3wcfg</li>
+        <li><strong>Ethereum (ETH):</strong> 0xD7eBf41603f0d98aaA094A71602a501C2D09955f</li>
+        <li><strong>USDT (TRC20):</strong> TRzNrwfD27X7khiyqBXg2E5xX4gkYkNdcE</li>
+        <li><strong>Solana (SOL):</strong> 39AsXvnz18jng6SWY7WoCr68xshsTGnUSnfb9vttPgKa</li>
+        <li><strong>Tron (TRX):</strong> TRzNrwfD27X7khiyqBXg2E5xX4gkYkNdcE</li>
+        <li><strong>Litecoin (ltc):</strong> ltc1qz944l0y6pur59hp0ruudjlcjqyhmkhh3lk0l99</li>
+        <li><strong>Polygon (Pol):</strong> 0xD7eBf41603f0d98aaA094A71602a501C2D09955f</li>
+        <li><strong>We accept more types of Crypto too. Just contact us on the above given email.</strong> </li>
+      </ul>
+    </section>
+   
+</main>
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="../team.html">Team</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="../coming-soon.html">Blog</a></li>
+                    <li><a href="../docs.html">Docs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="copyright-year"></span> ChadCinema. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+ <script>
+        const startYear = 2022; // Replace with your start year
+  const currentYear = new Date().getFullYear();
+  const yearText = startYear === currentYear ? currentYear : `${startYear}-${currentYear}`;
+  document.getElementById('copyright-year').textContent = yearText;
+    </script>
+
+</body>
+
+</html>
